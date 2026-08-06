@@ -24,6 +24,7 @@ type Assignment = {
   id: number;
   service_date: string;
   status: string;
+  assignment_type: string;
   complaint?: string | null;
   remarks?: string | null;
   worker: { name: string; phone_number: string };
@@ -40,6 +41,7 @@ export default function AssignmentsPage() {
   const [selectedCustomer, setSelectedCustomer] = useState("");
   const [selectedWorker, setSelectedWorker] = useState("");
   const [serviceDate, setServiceDate] = useState("");
+  const [assignmentType, setAssignmentType] = useState("SERVICE");
   const [complaint, setComplaint] = useState("");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -108,6 +110,7 @@ export default function AssignmentsPage() {
         customerId: selectedCustomer,
         workerId: selectedWorker,
         service_date: serviceDate,
+        assignment_type: assignmentType,
         complaint: complaint || undefined,
       }),
     });
@@ -125,6 +128,7 @@ export default function AssignmentsPage() {
     setSelectedCustomer("");
     setSelectedWorker("");
     setServiceDate("");
+    setAssignmentType("SERVICE");
     setComplaint("");
 
     // Refresh lists
@@ -345,6 +349,18 @@ export default function AssignmentsPage() {
                 />
               </div>
 
+              <div>
+                <select
+                  value={assignmentType}
+                  onChange={(e) => setAssignmentType(e.target.value)}
+                  className="input-minimal text-gray-700"
+                >
+                  <option value="SERVICE">Service</option>
+                  <option value="INSTALLATION">Installation</option>
+                  <option value="REPAIR">Repair</option>
+                </select>
+              </div>
+
               <div className="relative">
                 <textarea
                   value={complaint}
@@ -442,9 +458,12 @@ export default function AssignmentsPage() {
                       )}
                     </td>
                     <td className="px-5 py-4">
-                      <span className={`px-2 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-widest ${a.status === 'COMPLETED' ? 'bg-green-100 text-green-700' : a.status === 'CANCELLED' ? 'bg-red-100 text-red-700' : 'bg-yellow-100 text-yellow-700'}`}>
-                        {a.status}
-                      </span>
+                      <div className="flex flex-col gap-1">
+                        <span className={`px-2 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-widest w-fit ${a.status === 'COMPLETED' ? 'bg-green-100 text-green-700' : a.status === 'CANCELLED' ? 'bg-red-100 text-red-700' : 'bg-yellow-100 text-yellow-700'}`}>
+                          {a.status}
+                        </span>
+                        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">{a.assignment_type}</span>
+                      </div>
                     </td>
                     <td className="px-5 py-4 text-right">
                       {a.status === "PENDING" && (

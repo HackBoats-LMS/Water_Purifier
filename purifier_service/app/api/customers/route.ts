@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getServerSession } from "next-auth";
 import { authConfig } from "@/lib/auth";
+import { sendPurchaseMessage } from "@/lib/whatsappTemplates/purchase";
 
 export async function GET(request: NextRequest) {
   try {
@@ -66,11 +67,30 @@ export async function POST(request: NextRequest) {
       warranty_expiry_date.setMonth(warranty_expiry_date.getMonth() + parsedWarrantyDuration);
     }
 
+    const addressString = [
+      house_no,
+      building_name,
+      landmark,
+      pincode,
+    ].filter((item)=>item).join(",")
+
+    const intervalMonths = service_interval_months ? parseInt(service_interval_months) : 3;
+    let next_service_date: Date | null = null;
+    let reminder_date: Date | null = null;
+
+    const baseDate = last_service_date ? new Date(last_service_date) : parsedPurchaseDate;
+    if (baseDate) {
+      next_service_date = new Date(baseDate);
+      next_service_date.setMonth(next_service_date.getMonth() + intervalMonths);
+      reminder_date = new Date(next_service_date);
+      reminder_date.setDate(reminder_date.getDate() - 3);
+    }
+
     const newCustomer = await prisma.customer.create({
       data: {
         name,
         phone_number,
-        address,
+        address:addressString,
         house_no,
         building_name,
         landmark,
@@ -82,12 +102,26 @@ export async function POST(request: NextRequest) {
         purchase_date: parsedPurchaseDate,
         warranty_duration_months: parsedWarrantyDuration,
         warranty_expiry_date,
+
         // Convert dates if provided
         expiry_date: expiry_date ? new Date(expiry_date) : null,
         last_service_date: last_service_date ? new Date(last_service_date) : null,
-        service_interval_months: service_interval_months ? parseInt(service_interval_months) : 3,
+        service_interval_months: intervalMonths,
+        next_service_date,
+        reminder_date,
+        reminder_sent: false,
       },
     });
+
+    // send whatsapp meesage for thanking for purchasing the product
+    if(newCustomer.customer_type=="IN_HOUSE"){
+      const msg = await sendPurchaseMessage({
+        CustomerName:newCustomer.name,
+        CustomerPhoneNumber:newCustomer.phone_number
+      })
+
+      return NextResponse.json({data:newCustomer,message:`Sended the purchase message through the whatsapp api ${msg}`},{status:201});
+    }
 
     return NextResponse.json(newCustomer, { status: 201 });
   } catch (error) {

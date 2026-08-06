@@ -1,4 +1,10 @@
-
+type WhatsappData={
+    CustomerName: string;
+    CustomerPhoneNumber: string;
+    WorkerName: string;
+    WorkerContact: string;
+    ServiceDate: string;
+}
 const PHONE_NUMBER_ID = process.env.WHATSAPP_PHONE_NUMBER_ID;
 const ACCESS_TOKEN = process.env.WHATSAPP_ACCESS_TOKEN_PERMENENT;
 export async function sendAssignmentWhatsappMessage(data:WhatsappData){
@@ -66,13 +72,7 @@ export async function sendAssignmentWhatsappMessage(data:WhatsappData){
 
 }
 
-type WhatsappData={
-    CustomerName: string;
-    CustomerPhoneNumber: string;
-    WorkerName: string;
-    WorkerContact: string;
-    ServiceDate: string;
-}
+
 
 export async function sendTextWhatsappMessage(to: string, messageText: string) {
     if (!PHONE_NUMBER_ID || !ACCESS_TOKEN) {

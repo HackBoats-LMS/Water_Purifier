@@ -4,6 +4,8 @@ import { getServerSession } from "next-auth";
 import { authConfig } from "@/lib/auth";
 import { sendAssignmentWhatsappMessage } from "@/lib/whatsapp";
 import { formatDate } from "@/lib/utils";
+import {sendInstallationMessage} from "@/lib/whatsappTemplates/installation"
+import { sendServiceConformationMessage } from "@/lib/whatsappTemplates/serviceConformation";
 
 const PHONE_NUMBER_ID = process.env.WHATSAPP_PHONE_NUMBER_ID;
 const ACCESS_TOKEN = process.env.WHATSAPP_ACCESS_TOKEN;
@@ -14,7 +16,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { workerId, customerId, service_date, status, invoice_number, service_amount, payment_mode, complaint } = await request.json();
+    const { workerId, customerId, service_date, status, invoice_number, service_amount, payment_mode, complaint, assignment_type } = await request.json();
 
     if (!workerId || !customerId || !service_date) {
       return NextResponse.json(
@@ -29,6 +31,7 @@ export async function POST(request: NextRequest) {
         customerId: parseInt(customerId),
         service_date: new Date(service_date),
         status: status === "COMPLETED" ? "COMPLETED" : "PENDING",
+        assignment_type: assignment_type || "SERVICE",
         complaint: complaint || null,
         ...(status === "COMPLETED" && {
           completed_at: new Date(),
@@ -49,14 +52,32 @@ export async function POST(request: NextRequest) {
          data: { last_service_date: new Date() }
        });
     }
+
+    //whatsapp installation message
+    if (assignment.assignment_type=="INSTALLATION"){
+      const installationMsg = await sendInstallationMessage({
+        CustomerName:assignment.customer.name,
+        CustomerPhoneNumber:assignment.customer.phone_number,
+        InstallationDate:formatDate(assignment.service_date)
+      })
+      return NextResponse.json(installationMsg, { status: 201 });
+    }
     
-    await sendAssignmentWhatsappMessage({
-      CustomerName: assignment.customer.name,
-      CustomerPhoneNumber: assignment.customer.phone_number,
-      WorkerName: assignment.worker.name,
-      WorkerContact: assignment.worker.phone_number,
-      ServiceDate: formatDate(assignment.service_date),
-    });
+    if(assignment.assignment_type=="SERVICE"){
+      const serviceMsg= await sendServiceConformationMessage({
+        CustomerName:assignment.customer.name,
+        CustomerPhoneNumber:assignment.customer.phone_number,
+        ServiceDate:formatDate(assignment.service_date)
+      })
+      return NextResponse.json(serviceMsg,{status:201})
+    }
+    // await sendAssignmentWhatsappMessage({
+    //   CustomerName: assignment.customer.name,
+    //   CustomerPhoneNumber: assignment.customer.phone_number,
+    //   WorkerName: assignment.worker.name,
+    //   WorkerContact: assignment.worker.phone_number,
+    //   ServiceDate: formatDate(assignment.service_date),
+    // });
 
     return NextResponse.json(assignment, { status: 201 });
   } catch (error) {

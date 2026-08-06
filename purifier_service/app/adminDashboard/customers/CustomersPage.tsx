@@ -63,7 +63,7 @@ export default function CustomersPage() {
   
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-
+  
   async function getCustomers() {
     try {
       const res = await fetch("/api/customers");
@@ -156,6 +156,7 @@ export default function CustomersPage() {
             customerId: newCustomer.id.toString(),
             workerId: selectedWorker,
             service_date: new Date().toISOString().split('T')[0],
+            assignment_type: "INSTALLATION",
             complaint: installationComplaint || undefined
           })
        });

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getServerSession } from "next-auth";
 import { authConfig } from "@/lib/auth";
+import { sendAfterServiceMessage } from "@/lib/whatsappTemplates/afterService";
 
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -48,12 +49,34 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
         }
       });
 
+      // Fetch customer service interval
+      const customerInfo = await tx.customer.findUnique({
+        where: { id: assignment.customerId },
+        select: { service_interval_months: true },
+      });
+      const intervalMonths = customerInfo?.service_interval_months || 3;
+
+      const nextServiceDate = new Date(completedAt);
+      nextServiceDate.setMonth(nextServiceDate.getMonth() + intervalMonths);
+
+      const reminderDate = new Date(nextServiceDate);
+      reminderDate.setDate(reminderDate.getDate() - 3);
+
       const updatedCustomer = await tx.customer.update({
         where: { id: assignment.customerId },
         data: {
-          last_service_date: completedAt
+          last_service_date: completedAt,
+          next_service_date: nextServiceDate,
+          reminder_date: reminderDate,
+          reminder_sent: false,
         }
       });
+
+      await sendAfterServiceMessage({
+        CustomerName:updatedCustomer.name,
+        CustomerPhoneNumber:updatedCustomer.phone_number,
+        ServiceCharge:updatedAssignment.service_amount || 0.0
+      })
 
       return { updatedAssignment, updatedCustomer };
     });
