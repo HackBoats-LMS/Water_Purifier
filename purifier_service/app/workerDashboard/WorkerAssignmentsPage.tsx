@@ -8,6 +8,7 @@ type Assignment = {
   id: number;
   service_date: string;
   status: string;
+  assignment_type: string;
   complaint?: string | null;
   worker: { name: string; phone_number: string; id: number };
   customer: {
@@ -194,6 +195,9 @@ export default function WorkerAssignmentsPage() {
                     <span className="text-xs font-extrabold px-3 py-1 bg-gray-100 rounded-lg text-[#111111] border border-gray-200 uppercase tracking-widest">
                       {formatDate(dateObj)}
                     </span>
+                    <span className="text-xs font-extrabold px-3 py-1 bg-blue-100 rounded-lg text-blue-700 uppercase tracking-widest ml-2">
+                      {assignment.assignment_type}
+                    </span>
                     {isSoon && (
                       <span className="badge-urgent shadow-sm">
                         Urgent
@@ -258,6 +262,7 @@ export default function WorkerAssignmentsPage() {
                 <tr className="border-b border-gray-200 bg-gray-50/50">
                   <th className="px-6 py-5 font-bold text-xs text-gray-500 uppercase tracking-wider">Date</th>
                   <th className="px-6 py-5 font-bold text-xs text-gray-500 uppercase tracking-wider">Technician</th>
+                  <th className="px-6 py-5 font-bold text-xs text-gray-500 uppercase tracking-wider">Type</th>
                   <th className="px-6 py-5 font-bold text-xs text-gray-500 uppercase tracking-wider">Customer</th>
                   <th className="px-6 py-5 font-bold text-xs text-gray-500 uppercase tracking-wider">Location</th>
                 </tr>
@@ -273,6 +278,9 @@ export default function WorkerAssignmentsPage() {
                         <User className="w-4 h-4 text-gray-400" />
                         <span className="text-sm font-bold text-blue-600">{a.worker.name}</span>
                       </div>
+                    </td>
+                    <td className="px-6 py-5">
+                      <span className="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-md uppercase tracking-widest">{a.assignment_type}</span>
                     </td>
                     <td className="px-6 py-5">
                       <div className="text-sm font-bold text-[#111111]">{a.customer.name}</div>
