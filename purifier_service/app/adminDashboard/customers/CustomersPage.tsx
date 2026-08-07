@@ -64,6 +64,10 @@ export default function CustomersPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
+  useEffect(() => {
+    getWorkers();
+  }, []);
+
   async function getCustomers() {
     try {
       const res = await fetch("/api/customers");
