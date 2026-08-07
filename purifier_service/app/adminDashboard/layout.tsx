@@ -25,10 +25,10 @@ export default function AdminLayout({
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen relative z-10 p-0 md:p-4 gap-0 md:gap-6 max-w-[100vw] overflow-x-hidden">
-      
+
       {/* Desktop Neumorphic Sidebar Panel */}
       <aside className="hidden md:flex w-24 neumorphic-panel flex-col items-center py-8 gap-10 shrink-0">
-        
+
         {/* Brand Icon */}
         <div className="w-12 h-12 flex items-center justify-center">
           <Hexagon className="text-[#111111] w-8 h-8" strokeWidth={2.5} />
@@ -51,7 +51,7 @@ export default function AdminLayout({
           >
             <Briefcase className="w-6 h-6" strokeWidth={2} />
           </Link>
-          
+
           <Link
             href="/adminDashboard/assignments"
             className={`w-14 h-14 flex items-center justify-center transition-all ${pathname === '/adminDashboard/assignments' ? 'neumorphic-active-btn' : 'icon-btn text-gray-400 hover:text-[#111111]'}`}
@@ -78,8 +78,8 @@ export default function AdminLayout({
         </nav>
 
         {/* Logout / Bottom Action */}
-        <Link 
-          href="/api/auth/signout" 
+        <Link
+          href="/api/auth/signout"
           className="w-14 h-14 flex items-center justify-center icon-btn text-gray-400 hover:text-red-600 transition-all"
           title="Sign Out"
         >
@@ -89,7 +89,7 @@ export default function AdminLayout({
 
       {/* Main Content Area */}
       <main className="flex-1 min-w-0 flex flex-col h-[calc(100vh-4.5rem)] md:h-[calc(100vh-2rem)] w-full px-2 md:px-0">
-        
+
         {/* Mobile Header */}
         <div className="md:hidden flex justify-between items-center py-4 px-2">
           <div className="flex items-center gap-2">
@@ -115,7 +115,7 @@ export default function AdminLayout({
         >
           <Users className="w-5 h-5" strokeWidth={2} />
         </Link>
-        
+
         <Link
           href="/adminDashboard"
           className={`flex flex-col items-center justify-center w-12 h-12 rounded-xl transition-all ${pathname === '/adminDashboard' ? 'bg-white shadow-[inset_2px_2px_5px_rgba(0,0,0,0.05),inset_-3px_-3px_7px_rgba(255,255,255,1)] text-[#111111]' : 'text-gray-400'}`}
