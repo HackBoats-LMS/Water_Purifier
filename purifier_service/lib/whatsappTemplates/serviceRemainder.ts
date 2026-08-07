@@ -1,5 +1,9 @@
+import { text } from "stream/consumers";
+
 const PHONE_NUMBER_ID = process.env.WHATSAPP_PHONE_NUMBER_ID;
 const ACCESS_TOKEN = process.env.WHATSAPP_ACCESS_TOKEN_PERMENENT;
+const remainder_days = 3
+const REMAINDER_DAYS = `${remainder_days}`
 
 export async function sendServiceRemainderMessage(data:ServiceRemainder){
     try {
@@ -24,6 +28,10 @@ export async function sendServiceRemainderMessage(data:ServiceRemainder){
                             {
                                 type:"text",
                                 text: `${data.CustomerName}`
+                            },
+                            {
+                                type:"text",
+                                text: REMAINDER_DAYS
                             },
                             {
                                 type:"text",

@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
 
     // 2. Query customers due for reminder (reminder_date <= now AND reminder_sent = false)
     const now = new Date();
-
+    
     const dueCustomers = await prisma.customer.findMany({
       where: {
         reminder_date: {

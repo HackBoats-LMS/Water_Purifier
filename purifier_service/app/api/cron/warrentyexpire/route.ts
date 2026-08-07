@@ -15,11 +15,11 @@ export async function GET(request:NextRequest){
         const now = new Date();
 
         const warrentyExpire = await prisma.customer.findMany({
-            where:{
-                warranty_expiry_date:{
-                    lte:now,
+            where: {
+                warranty_expiry_date: {
+                    lte: now,
                 },
-                warranty_expiry_sent:false
+                warranty_expiry_sent: false,
             },
         });
 
