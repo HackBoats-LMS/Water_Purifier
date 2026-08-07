@@ -108,7 +108,7 @@ export default function DataManagementPage() {
       )}
 
       {/* Date Range Tool */}
-      <div className="bg-white/80 backdrop-blur-sm p-8 rounded-[2rem] border border-gray-200 shadow-sm relative overflow-hidden">
+      <div className="bg-white/80 backdrop-blur-sm p-8 rounded-md border border-gray-200 shadow-sm relative overflow-hidden">
         
         <div className="flex items-center gap-3 mb-6">
            <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600">
@@ -143,7 +143,7 @@ export default function DataManagementPage() {
         <div className="flex gap-4">
           <button 
             onClick={handleExport}
-            className="flex-1 py-4 bg-[#111111] hover:bg-black text-white font-bold rounded-2xl shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
+            className="flex-1 py-4 bg-[#19639c] hover:bg-[#124b7a] text-white font-bold rounded-xl shadow-[0_10px_20px_-5px_rgba(25,99,156,0.4)] transition-transform active:scale-95 flex items-center justify-center gap-2"
           >
             <DownloadCloud className="w-5 h-5" />
             Export to Excel (CSV)
@@ -162,7 +162,7 @@ export default function DataManagementPage() {
       </div>
 
       {/* Mock Data Section */}
-      <div className="bg-orange-50/50 p-8 rounded-[2rem] border border-orange-100 shadow-sm relative overflow-hidden">
+      <div className="bg-orange-50/50 p-8 rounded-md border border-orange-100 shadow-sm relative overflow-hidden">
         <div className="flex items-center gap-3 mb-4">
            <div className="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600">
              <AlertTriangle className="w-5 h-5" />

@@ -53,31 +53,20 @@ export async function POST(request: NextRequest) {
        });
     }
 
-    //whatsapp installation message
-    if (assignment.assignment_type=="INSTALLATION"){
-      const installationMsg = await sendInstallationMessage({
-        CustomerName:assignment.customer.name,
-        CustomerPhoneNumber:assignment.customer.phone_number,
-        InstallationDate:formatDate(assignment.service_date)
-      })
-      return NextResponse.json(installationMsg, { status: 201 });
+    // Send WhatsApp notification in background based on assignment type
+    if (assignment.assignment_type === "INSTALLATION") {
+      sendInstallationMessage({
+        CustomerName: assignment.customer.name,
+        CustomerPhoneNumber: assignment.customer.phone_number,
+        InstallationDate: formatDate(assignment.service_date)
+      }).catch(console.error);
+    } else if (assignment.assignment_type === "SERVICE") {
+      sendServiceConformationMessage({
+        CustomerName: assignment.customer.name,
+        CustomerPhoneNumber: assignment.customer.phone_number,
+        ServiceDate: formatDate(assignment.service_date)
+      }).catch(console.error);
     }
-    
-    if(assignment.assignment_type=="SERVICE"){
-      const serviceMsg= await sendServiceConformationMessage({
-        CustomerName:assignment.customer.name,
-        CustomerPhoneNumber:assignment.customer.phone_number,
-        ServiceDate:formatDate(assignment.service_date)
-      })
-      return NextResponse.json(serviceMsg,{status:201})
-    }
-    // await sendAssignmentWhatsappMessage({
-    //   CustomerName: assignment.customer.name,
-    //   CustomerPhoneNumber: assignment.customer.phone_number,
-    //   WorkerName: assignment.worker.name,
-    //   WorkerContact: assignment.worker.phone_number,
-    //   ServiceDate: formatDate(assignment.service_date),
-    // });
 
     return NextResponse.json(assignment, { status: 201 });
   } catch (error) {

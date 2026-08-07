@@ -76,7 +76,7 @@ export default function ColleaguesPage() {
                 )}
               </div>
               
-              <a href={`tel:${worker.phone_number}`} className="tactile-btn w-full shadow-xl text-sm h-[48px]">
+              <a href={`tel:${worker.phone_number}`} className="w-full h-[48px] text-sm font-bold flex justify-center items-center gap-2 rounded-xl transition-all bg-[#19639c] hover:bg-[#124b7a] text-white shadow-[0_10px_20px_-5px_rgba(25,99,156,0.4)] active:scale-95">
                 Call Technician
               </a>
             </div>
