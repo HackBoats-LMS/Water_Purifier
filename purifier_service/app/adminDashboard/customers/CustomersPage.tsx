@@ -310,7 +310,7 @@ export default function CustomersPage() {
               setScheduleInstallation(false); setSelectedWorker(""); setInstallationComplaint("");
               setShowAddModal(true);
             }}
-            className="flex items-center gap-2 px-6 py-3 bg-[#86b83f] hover:bg-[#75a336] text-white font-bold rounded-xl shadow-[0_10px_20px_-5px_rgba(134,184,63,0.4)] transition-all active:scale-95"
+            className="flex items-center gap-2 px-6 py-3 bg-[#19639c] hover:bg-[#124b7a] text-white font-bold rounded-xl shadow-[0_10px_20px_-5px_rgba(25,99,156,0.4)] transition-all active:scale-95"
           >
             <Plus className="w-5 h-5" strokeWidth={3} />
             Add Customer
@@ -320,7 +320,7 @@ export default function CustomersPage() {
 
       {/* Full Width Table */}
       <div className="w-full">
-        <div className="bg-white/80 backdrop-blur-sm rounded-[2rem] border border-gray-200 shadow-sm overflow-hidden min-h-[500px]">
+        <div className="bg-white/80 backdrop-blur-sm rounded-md border border-gray-200 shadow-sm overflow-hidden min-h-[500px]">
           {loading ? (
             <div className="flex justify-center py-20">
               <div className="w-10 h-10 border-4 border-[#111111] border-t-transparent rounded-full animate-spin"></div>
@@ -347,7 +347,7 @@ export default function CustomersPage() {
               </div>
 
               <div className="overflow-x-auto w-full min-w-0">
-                <table className="w-full text-left border-collapse min-w-[1000px] lg:min-w-full whitespace-nowrap lg:whitespace-normal">
+                <table className="w-full text-left border-collapse min-w-[1000px] lg:min-w-full whitespace-nowrap">
                   <thead className="sticky top-0 bg-white z-10 border-b border-gray-100">
                     <tr>
                       <th className="px-6 py-4 w-20">
@@ -358,7 +358,6 @@ export default function CustomersPage() {
                       <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Name</th>
                       <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Model</th>
                       <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Contact</th>
-                      <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Address</th>
                       <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Type</th>
                       <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Purchase Date</th>
                       <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Warranty Expiry</th>
@@ -398,11 +397,6 @@ export default function CustomersPage() {
                             </td>
                             <td className="px-6 py-4 text-sm text-gray-500 font-medium group-hover:text-[#111111] transition-colors">
                               {c.phone_number}
-                            </td>
-                            <td className="px-6 py-4 text-sm text-gray-500 font-medium group-hover:text-[#111111] transition-colors">
-                              <div className="max-w-[200px] truncate" title={[c.house_no, c.building_name, c.address, c.landmark, c.pincode].filter(Boolean).join(", ")}>
-                                {[c.house_no, c.building_name, c.address, c.landmark, c.pincode].filter(Boolean).join(", ")}
-                              </div>
                             </td>
                             <td className="px-6 py-4">
                               <span className={`px-3 py-1 text-xs font-black rounded-full uppercase tracking-wider ${c.customer_type === "IN_HOUSE" ? 'bg-blue-50 text-blue-700' : 'bg-orange-50 text-orange-700'
@@ -782,9 +776,10 @@ export default function CustomersPage() {
             </button>
 
             <h3 className="text-2xl font-bold mb-2 text-[#111111]">Service History</h3>
-            <p className="text-sm text-gray-500 mb-6 pb-4 border-b border-gray-100">
-              Tracking timeline for <span className="font-bold text-black">{historyCustomer.name}</span> ({historyCustomer.phone_number})
-            </p>
+            <div className="text-sm text-gray-500 mb-6 pb-4 border-b border-gray-100 flex flex-col gap-1">
+              <p>Tracking timeline for <span className="font-bold text-black">{historyCustomer.name}</span> ({historyCustomer.phone_number})</p>
+              <p><span className="font-bold text-black">Address:</span> {[historyCustomer.house_no, historyCustomer.building_name, historyCustomer.address, historyCustomer.landmark, historyCustomer.pincode].filter(Boolean).join(", ")}</p>
+            </div>
 
             <div className="flex-1 overflow-y-auto pr-2">
               {historyLoading ? (

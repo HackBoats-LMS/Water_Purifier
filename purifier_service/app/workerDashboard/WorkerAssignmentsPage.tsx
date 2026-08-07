@@ -244,7 +244,7 @@ export default function WorkerAssignmentsPage() {
                       {assignment.customer.phone_number}
                     </a>
                     
-                    <button onClick={() => setCompletingTask(assignment)} className="tactile-btn w-full shadow-xl text-base h-[54px]">
+                    <button onClick={() => setCompletingTask(assignment)} className="w-full h-[54px] text-base font-bold flex justify-center items-center gap-2 rounded-xl transition-all bg-[#19639c] hover:bg-[#124b7a] text-white shadow-[0_10px_20px_-5px_rgba(25,99,156,0.4)] active:scale-95">
                       Complete Task
                     </button>
                   </div>
@@ -255,9 +255,9 @@ export default function WorkerAssignmentsPage() {
         )
       ) : (
         /* TEAM TASKS VIEW */
-        <div className="bg-white/80 backdrop-blur-sm rounded-[2rem] border border-gray-200 shadow-sm overflow-hidden">
+        <div className="bg-white/80 backdrop-blur-sm rounded-md border border-gray-200 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-left border-collapse whitespace-nowrap">
               <thead>
                 <tr className="border-b border-gray-200 bg-gray-50/50">
                   <th className="px-6 py-5 font-bold text-xs text-gray-500 uppercase tracking-wider">Date</th>
@@ -350,7 +350,7 @@ export default function WorkerAssignmentsPage() {
               <button 
                 type="submit" 
                 disabled={isSubmitting || isSuccess}
-                className={`flex-1 py-3 font-bold text-white bg-green-600 rounded-xl shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 ${isSuccess ? '!bg-green-500 scale-100' : 'hover:bg-green-700 shadow-green-600/30'} ${isSubmitting ? 'opacity-80' : ''}`}
+                className={`flex-1 py-3 font-bold text-white bg-[#19639c] rounded-xl shadow-[0_10px_20px_-5px_rgba(25,99,156,0.4)] transition-all active:scale-95 flex items-center justify-center gap-2 ${isSuccess ? '!bg-green-500 scale-100' : 'hover:bg-[#124b7a]'} ${isSubmitting ? 'opacity-80' : ''}`}
               >
                 {isSubmitting ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

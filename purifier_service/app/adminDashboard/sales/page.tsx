@@ -152,14 +152,14 @@ export default function SalesPage() {
         </div>
         <button 
           onClick={() => setShowNewSaleModal(true)}
-          className="flex items-center gap-2 px-6 py-3 bg-[#86b83f] hover:bg-[#75a336] text-white font-bold rounded-xl shadow-[0_10px_20px_-5px_rgba(134,184,63,0.4)] transition-all active:scale-95"
+          className="flex items-center gap-2 px-6 py-3 bg-[#19639c] hover:bg-[#124b7a] text-white font-bold rounded-xl shadow-[0_10px_20px_-5px_rgba(25,99,156,0.4)] transition-all active:scale-95"
         >
           New Sale Entry
         </button>
       </div>
 
       {/* Main Panel */}
-      <div className="bg-white rounded-[1.5rem] border border-gray-200 shadow-sm flex flex-col flex-1 overflow-hidden">
+      <div className="bg-white rounded-md border border-gray-200 shadow-sm flex flex-col flex-1 overflow-hidden">
         
         {/* Controls Bar */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between p-4 border-b border-gray-100 bg-white gap-4">
@@ -216,7 +216,7 @@ export default function SalesPage() {
               <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
             </div>
           ) : (
-            <table className="w-full text-left border-collapse min-w-[1000px] lg:min-w-full whitespace-nowrap lg:whitespace-normal">
+            <table className="w-full text-left border-collapse min-w-[1000px] lg:min-w-full whitespace-nowrap">
               <thead className="sticky top-0 bg-white z-10 border-b border-gray-100">
                 <tr>
                   <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Inv. No</th>
@@ -421,7 +421,7 @@ export default function SalesPage() {
                 />
               </div>
 
-              <button type="submit" className="tactile-btn w-full mt-6 shadow-2xl py-4 text-base">
+              <button type="submit" className="w-full mt-6 py-4 text-base font-bold flex justify-center items-center gap-2 rounded-xl transition-all bg-[#19639c] hover:bg-[#124b7a] text-white shadow-[0_10px_20px_-5px_rgba(25,99,156,0.4)] active:scale-95">
                 Save Changes
               </button>
             </form>
@@ -517,7 +517,7 @@ export default function SalesPage() {
                 />
               </div>
 
-              <button type="submit" className="tactile-btn w-full mt-6 shadow-2xl py-4 text-base">
+              <button type="submit" className="w-full mt-6 py-4 text-base font-bold flex justify-center items-center gap-2 rounded-xl transition-all bg-[#19639c] hover:bg-[#124b7a] text-white shadow-[0_10px_20px_-5px_rgba(25,99,156,0.4)] active:scale-95">
                 Create Entry
               </button>
             </form>

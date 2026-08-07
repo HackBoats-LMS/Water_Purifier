@@ -4,6 +4,9 @@ const ACCESS_TOKEN = process.env.WHATSAPP_ACCESS_TOKEN_PERMENENT;
 
 
 export async function sendInstallationMessage(data:InstallationData){
+    if (!PHONE_NUMBER_ID || !ACCESS_TOKEN) {
+        return;
+    }
     try {
         const response = await fetch(`https://graph.facebook.com/v17.0/${PHONE_NUMBER_ID}/messages`,{
             method:"POST",

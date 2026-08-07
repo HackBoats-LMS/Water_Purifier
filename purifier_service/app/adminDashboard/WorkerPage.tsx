@@ -162,7 +162,7 @@ export default function WorkersPage() {
 
         {/* Left Col: Worker Table */}
         <div className="lg:col-span-3 min-w-0">
-          <div className="bg-white/80 backdrop-blur-sm rounded-[2rem] border border-gray-200 shadow-sm overflow-hidden min-h-[500px]">
+          <div className="bg-white/80 backdrop-blur-sm rounded-md border border-gray-200 shadow-sm overflow-hidden min-h-[500px]">
             {loading ? (
               <div className="flex justify-center py-20">
                 <div className="w-10 h-10 border-4 border-[#111111] border-t-transparent rounded-full animate-spin"></div>
@@ -189,7 +189,7 @@ export default function WorkersPage() {
                 </div>
 
                 <div className="overflow-x-auto w-full min-w-0">
-                  <table className="w-full text-left border-collapse min-w-[800px] lg:min-w-full whitespace-nowrap lg:whitespace-normal">
+                  <table className="w-full text-left border-collapse min-w-[800px] lg:min-w-full whitespace-nowrap">
                     <thead className="sticky top-0 bg-white z-10 border-b border-gray-100">
                       <tr>
                         <th className="px-6 py-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">Name</th>
@@ -259,7 +259,7 @@ export default function WorkersPage() {
 
         {/* Right Col: Add Worker Form */}
         <div>
-          <form onSubmit={addWorker} className="bg-white p-8 rounded-[2rem] shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] space-y-6 sticky top-6 border border-gray-100">
+          <form onSubmit={addWorker} className="bg-white p-8 rounded-md shadow-[0_15px_40px_-10px_rgba(0,0,0,0.1)] space-y-6 sticky top-6 border border-gray-100">
             <div className="flex justify-center mb-6">
               <div className="w-16 h-16 rounded-full bg-white shadow-md border border-gray-100 flex items-center justify-center">
                 <Plus className="w-8 h-8 text-[#111111] font-bold" strokeWidth={3} />
@@ -278,7 +278,11 @@ export default function WorkersPage() {
             <button
               type="submit"
               disabled={isAddSubmitting || isAddSuccess}
-              className={`tactile-btn w-full mt-6 shadow-2xl py-4 text-base flex justify-center items-center gap-2 transition-all ${isAddSuccess ? '!bg-green-500 !scale-100' : ''} ${isAddSubmitting ? 'opacity-80' : ''}`}
+              className={`w-full mt-6 py-4 text-base font-bold flex justify-center items-center gap-2 rounded-xl transition-all ${
+                isAddSuccess 
+                  ? 'bg-green-500 text-white shadow-lg shadow-green-500/30' 
+                  : 'bg-[#19639c] hover:bg-[#124b7a] text-white shadow-[0_10px_20px_-5px_rgba(25,99,156,0.4)] active:scale-95'
+              } ${isAddSubmitting ? 'opacity-80' : ''}`}
             >
               {isAddSubmitting ? (
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -325,7 +329,7 @@ export default function WorkersPage() {
                 <button
                   type="submit"
                   disabled={isEditSubmitting || isEditSuccess}
-                  className={`flex-1 py-3 font-bold text-white bg-[#111111] rounded-xl shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 ${isEditSuccess ? '!bg-green-500' : 'hover:bg-black'} ${isEditSubmitting ? 'opacity-80' : ''}`}
+                  className={`flex-1 py-3 font-bold text-white bg-[#19639c] rounded-xl shadow-[0_10px_20px_-5px_rgba(25,99,156,0.4)] transition-all active:scale-95 flex items-center justify-center gap-2 ${isEditSuccess ? '!bg-green-500' : 'hover:bg-[#124b7a]'} ${isEditSubmitting ? 'opacity-80' : ''}`}
                 >
                   {isEditSubmitting ? (
                     <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

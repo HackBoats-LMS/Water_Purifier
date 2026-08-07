@@ -374,7 +374,11 @@ export default function AssignmentsPage() {
             <button
               type="submit"
               disabled={isSubmitting || isSuccess}
-              className={`tactile-btn w-full mt-6 shadow-xl flex items-center justify-center gap-2 transition-all ${isSuccess ? '!bg-green-500 !scale-100' : ''} ${isSubmitting ? 'opacity-80' : ''}`}
+              className={`w-full mt-6 py-4 text-base font-bold flex justify-center items-center gap-2 rounded-xl transition-all ${
+                isSuccess 
+                  ? 'bg-green-500 text-white shadow-lg shadow-green-500/30' 
+                  : 'bg-[#19639c] hover:bg-[#124b7a] text-white shadow-[0_10px_20px_-5px_rgba(25,99,156,0.4)] active:scale-95'
+              } ${isSubmitting ? 'opacity-80' : ''}`}
             >
               {isSubmitting ? (
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -415,9 +419,9 @@ export default function AssignmentsPage() {
             ))}
           </div>
         </div>
-        <div className="bg-white/80 backdrop-blur-sm rounded-[2rem] border border-gray-200 shadow-sm overflow-hidden min-w-0">
+        <div className="bg-white/80 backdrop-blur-sm rounded-md border border-gray-200 shadow-sm overflow-hidden min-w-0">
           <div className="overflow-x-auto min-w-0">
-            <table className="w-full text-left border-collapse min-w-[800px] lg:min-w-full whitespace-nowrap lg:whitespace-normal">
+            <table className="w-full text-left border-collapse min-w-[800px] lg:min-w-full whitespace-nowrap">
               <thead>
                 <tr className="border-b border-gray-200 bg-gray-50/50">
                   <th className="px-5 py-4 font-bold text-xs text-gray-500 uppercase tracking-wider">Date</th>
