@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ClipboardList, AlertCircle, Calendar, UserCheck, CheckCircle2, User, MapPin, XCircle, Search } from "lucide-react";
+import { ClipboardList, AlertCircle, Calendar, UserCheck, CheckCircle2, User, MapPin, XCircle, Search, DollarSign, CreditCard, Receipt, Wrench } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 
 type Customer = {
@@ -52,6 +52,16 @@ export default function AssignmentsPage() {
   const [customerSearchInput, setCustomerSearchInput] = useState("");
   const [showSearchDropdown, setShowSearchDropdown] = useState(false);
   const [statusFilter, setStatusFilter] = useState<"ALL" | "PENDING" | "COMPLETED" | "CANCELLED">("ALL");
+
+  // Modal State for Completing Task
+  const [completingTask, setCompletingTask] = useState<Assignment | null>(null);
+  const [serviceAmount, setServiceAmount] = useState("");
+  const [paymentMode, setPaymentMode] = useState("CASH");
+  const [invoiceNumber, setInvoiceNumber] = useState("");
+  const [remarks, setRemarks] = useState("");
+
+  const [isCompletingSubmitting, setIsCompletingSubmitting] = useState(false);
+  const [isCompletingSuccess, setIsCompletingSuccess] = useState(false);
 
   // Filtering Logic for Tabs
   const today = new Date();
@@ -133,6 +143,42 @@ export default function AssignmentsPage() {
 
     // Refresh lists
     await fetchData();
+  }
+
+  async function handleCompleteTask(e: React.FormEvent) {
+    e.preventDefault();
+    if (!completingTask) return;
+
+    setIsCompletingSubmitting(true);
+    
+    const res = await fetch(`/api/worker-assignments/${completingTask.id}/complete`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        service_amount: serviceAmount,
+        payment_mode: paymentMode,
+        invoice_number: invoiceNumber,
+        remarks: remarks
+      })
+    });
+    setIsCompletingSubmitting(false);
+
+    if (!res.ok) {
+      const err = await res.json();
+      alert(err.error || "Failed to complete task");
+      return;
+    }
+
+    setIsCompletingSuccess(true);
+    setTimeout(() => {
+      setIsCompletingSuccess(false);
+      setCompletingTask(null);
+      setServiceAmount("");
+      setPaymentMode("CASH");
+      setInvoiceNumber("");
+      setRemarks("");
+      fetchData();
+    }, 1500);
   }
 
   async function cancelAssignment(id: number) {
@@ -471,13 +517,22 @@ export default function AssignmentsPage() {
                     </td>
                     <td className="px-5 py-4 text-right">
                       {a.status === "PENDING" && (
-                        <button
-                          onClick={() => cancelAssignment(a.id)}
-                          className="text-red-500 hover:text-red-700 transition-colors"
-                          title="Cancel Service"
-                        >
-                          <XCircle className="w-5 h-5 inline" />
-                        </button>
+                        <div className="flex justify-end gap-3">
+                          <button
+                            onClick={() => setCompletingTask(a)}
+                            className="text-green-600 hover:text-green-700 transition-colors"
+                            title="Complete Service"
+                          >
+                            <CheckCircle2 className="w-5 h-5" />
+                          </button>
+                          <button
+                            onClick={() => cancelAssignment(a.id)}
+                            className="text-red-500 hover:text-red-700 transition-colors"
+                            title="Cancel Service"
+                          >
+                            <XCircle className="w-5 h-5" />
+                          </button>
+                        </div>
                       )}
                     </td>
                   </tr>
@@ -494,6 +549,70 @@ export default function AssignmentsPage() {
           </div>
         </div>
       </div>
+
+      {/* Complete Task Modal */}
+      {completingTask && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+          <form onSubmit={handleCompleteTask} className="bg-white rounded-3xl p-8 w-full max-w-md shadow-2xl relative">
+            <h3 className="text-2xl font-bold mb-2 text-[#111111]">Complete Task</h3>
+            <p className="text-sm text-gray-500 mb-6">Finalize service for <span className="font-bold text-black">{completingTask.customer.name}</span>.</p>
+            
+            <div className="space-y-4">
+              <div>
+                <label className="text-xs font-bold text-gray-500 uppercase flex items-center gap-1 mb-1"><DollarSign className="w-3 h-3"/> Service Amount</label>
+                <input required type="number" step="0.01" value={serviceAmount} onChange={e => setServiceAmount(e.target.value)} className="input-minimal rounded-xl" placeholder="e.g. 1500" />
+              </div>
+              
+              <div>
+                <label className="text-xs font-bold text-gray-500 uppercase flex items-center gap-1 mb-1"><CreditCard className="w-3 h-3"/> Payment Mode</label>
+                <select value={paymentMode} onChange={e => setPaymentMode(e.target.value)} className="input-minimal rounded-xl text-gray-700 bg-white">
+                  <option value="CASH">Cash</option>
+                  <option value="UPI">UPI</option>
+                  <option value="CARD">Card</option>
+                  <option value="FREE_AMC">Free (Under AMC/Warranty)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-gray-500 uppercase flex items-center gap-1 mb-1"><Receipt className="w-3 h-3"/> Invoice Number (Optional)</label>
+                <input value={invoiceNumber} onChange={e => setInvoiceNumber(e.target.value)} className="input-minimal rounded-xl" placeholder="INV-2026-XXXX" />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-gray-500 uppercase flex items-center gap-1 mb-1"><Wrench className="w-3 h-3"/> Feedback / Service Details</label>
+                <textarea required value={remarks} onChange={e => setRemarks(e.target.value)} className="input-minimal rounded-xl min-h-[100px] resize-y" placeholder="Type what you have done during the service (e.g. replaced parts, cleaned filters)..." />
+              </div>
+            </div>
+            
+            <div className="mt-8 flex gap-3">
+              <button 
+                type="button" 
+                onClick={() => setCompletingTask(null)} 
+                className="flex-1 py-3 font-bold text-gray-600 bg-gray-100 rounded-xl hover:bg-gray-200 transition-colors"
+                disabled={isCompletingSubmitting || isCompletingSuccess}
+              >
+                Cancel
+              </button>
+              <button 
+                type="submit" 
+                disabled={isCompletingSubmitting || isCompletingSuccess}
+                className={`flex-1 py-3 font-bold text-white bg-[#19639c] rounded-xl shadow-[0_10px_20px_-5px_rgba(25,99,156,0.4)] transition-all active:scale-95 flex items-center justify-center gap-2 ${isCompletingSuccess ? '!bg-green-500 scale-100' : 'hover:bg-[#124b7a]'} ${isCompletingSubmitting ? 'opacity-80' : ''}`}
+              >
+                {isCompletingSubmitting ? (
+                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                ) : isCompletingSuccess ? (
+                  <>
+                    <CheckCircle2 className="w-5 h-5" />
+                    Completed!
+                  </>
+                ) : (
+                  "Mark Completed"
+                )}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }
