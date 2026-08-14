@@ -114,12 +114,10 @@ export async function POST(request: NextRequest) {
     });
 
     // Send WhatsApp message thanking customer for purchasing the product
-    if (newCustomer.customer_type === "IN_HOUSE") {
-      sendPurchaseMessage({
-        CustomerName: newCustomer.name,
-        CustomerPhoneNumber: newCustomer.phone_number
-      }).catch(console.error);
-    }
+    sendPurchaseMessage({
+      CustomerName: newCustomer.name,
+      CustomerPhoneNumber: newCustomer.phone_number
+    }).catch(console.error);
 
     return NextResponse.json(newCustomer, { status: 201 });
   } catch (error) {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Users, ClipboardList, Briefcase, Hexagon, LogOut, Receipt, Database } from "lucide-react";
+import { Users, ClipboardList, Briefcase, Hexagon, LogOut, Receipt, Database, MonitorSmartphone } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function AdminLayout({
@@ -50,6 +50,14 @@ export default function AdminLayout({
             title="Workers"
           >
             <Briefcase className="w-6 h-6" strokeWidth={2} />
+          </Link>
+
+          <Link
+            href="/adminDashboard/worker-view"
+            className={`w-14 h-14 flex items-center justify-center transition-all ${pathname === '/adminDashboard/worker-view' ? 'neumorphic-active-btn' : 'icon-btn text-gray-400 hover:text-[#111111]'}`}
+            title="Worker View"
+          >
+            <MonitorSmartphone className="w-6 h-6" strokeWidth={2} />
           </Link>
 
           <Link
@@ -121,6 +129,13 @@ export default function AdminLayout({
           className={`flex flex-col items-center justify-center w-12 h-12 rounded-xl transition-all ${pathname === '/adminDashboard' ? 'bg-white shadow-[inset_2px_2px_5px_rgba(0,0,0,0.05),inset_-3px_-3px_7px_rgba(255,255,255,1)] text-[#111111]' : 'text-gray-400'}`}
         >
           <Briefcase className="w-5 h-5" strokeWidth={2} />
+        </Link>
+
+        <Link
+          href="/adminDashboard/worker-view"
+          className={`flex flex-col items-center justify-center w-12 h-12 rounded-xl transition-all ${pathname === '/adminDashboard/worker-view' ? 'bg-white shadow-[inset_2px_2px_5px_rgba(0,0,0,0.05),inset_-3px_-3px_7px_rgba(255,255,255,1)] text-[#111111]' : 'text-gray-400'}`}
+        >
+          <MonitorSmartphone className="w-5 h-5" strokeWidth={2} />
         </Link>
 
         <Link
